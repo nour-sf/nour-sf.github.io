@@ -126,6 +126,11 @@
             }
         }
 
+        nav,
+        section {
+            box-sizing: border-box;
+        }
+
         section {
             display: none;
             padding: 3rem 2rem;
@@ -396,8 +401,8 @@
             <div class="profile-text">
                 <p style="font-size: 2em; font-weight: bold;">Nour Skaf</p>
                 <p>Astronomer | Exoplanet Scientist</p>
-                <p>51 Pegasi b Fellow, Heising-Simons Foundation</p>
-                <p>Institute for Astronomy, University of Hawai`i</p>
+                <p>Assistant Professor</p>
+                <p>Institute for Astronomy, University of Hawaiʻi</p>
             </div>
         </div>
     </header>
@@ -405,15 +410,20 @@
     <nav>
         <a href="#about" class="nav-link active">About</a>
         <a href="#research" class="nav-link">Research</a>
+        <a href="#group" class="nav-link">Group</a>
         <a href="#outreach" class="nav-link">Outreach</a>
         <a href="#photography" class="nav-link">Photography</a>
     </nav>
 
     <section id="about" class="active">
         <h2>About</h2>
-        <p>I am an astronomer and exoplanet scientist at the Institute for Astronomy at the University of Hawai`i, specializing in the study of planets beyond our
-            solar system. My research focuses on characterizing exoplanet atmospheres and developing new methods for
-            planetary detection and analysis.</p>
+        <p align="justify">I am an Assistant Professor at the Institute for Astronomy, University of Hawaiʻi. I work on the
+            direct imaging of exoplanets, from instrumentation to observations: I develop wavefront control methods for
+            high-contrast imaging, and I use ground- and space-based telescopes to study how planets form and what their
+            atmospheres are made of.</p>
+
+        <p align="justify">I am building a research group in Hilo and I am recruiting. See the Group tab for how to get
+            in touch.</p>
 
         <p align="justify">
             You can find my publications on <a
@@ -427,6 +437,12 @@
             Here is my <a href="CV_Nour_Skaf_UH.pdf" target="_blank" class="cv-link">Curriculum Vitae</a>.
         </p>
 
+        <h3>Honors</h3>
+        <ul>
+            <li>51 Pegasi b Fellowship, Heising-Simons Foundation (former fellow)</li>
+            <li>L'Oréal-UNESCO For Women in Science, Young Talent France (2021)</li>
+        </ul>
+
         <h3>Contact Information</h3>
         <p>
             <strong>Email:</strong><br>
@@ -436,8 +452,8 @@
 
         <p>
             <strong>Office:</strong><br>
-            IfA, 640 N. A'Ohoku place,<br>
-            96720, Hilo, Hawai`i 
+            IfA, 640 N. Aʻohoku Place,<br>
+            96720, Hilo, Hawaiʻi
         </p>
     </section>
 
@@ -455,7 +471,6 @@
             conditions.
         </p>
         <h3>PhD Thesis</h3>
-        </p>
         <p align="justify">
             My PhD thesis, available online, "<a href="https://theses.hal.science/tel-04223333"
                 target="_blank">Self-optimization of adaptive optics and characterization of exoplanetary systems</a>"
@@ -471,7 +486,7 @@
         <p>My research interests include:</p>
         <ul>
             <li>Exoplanet atmospheric characterization</li>
-            <li>SData analysis of ground-based direct imaging data</li>
+            <li>Data analysis of ground-based direct imaging data</li>
             <li>Adaptive optics systems</li>
             <li>Real-Time Control </li>
             <li>Wavefront sensing and control </li>
@@ -479,9 +494,30 @@
         </ul>
     </section>
 
+    <section id="group">
+        <h2>Group</h2>
+        <p align="justify">
+            I am starting a research group at the Institute for Astronomy in Hilo, Hawaiʻi. We work on the direct imaging
+            of exoplanets, combining wavefront control and adaptive optics development with observations of young planets
+            and their atmospheres.
+        </p>
+
+        <h3>Join us</h3>
+        <p align="justify">
+            I am recruiting. If you are interested in adaptive optics, high-contrast imaging, or exoplanet observations,
+            write to me at <a href="mailto:nskaf@hawaii.edu">nskaf@hawaii.edu</a> with your CV and a few lines about what
+            you would like to work on.
+        </p>
+    </section>
+
     <section id="outreach">
         <h2>Outreach</h2>
 
+        <p align="justify">
+            I have given more than 150 outreach talks with associations, cultural centers, universities and schools in
+            over ten countries. Through Astronomy for All, I have worked with students and institutions in DR Congo,
+            Cameroon, Rwanda, Bhutan, Thailand and Costa Rica.
+        </p>
 
         <p align="justify">
             Astronomy and space exploration inherently unite us, tracing back to our cosmic origins. Unfortunately, many
@@ -580,7 +616,7 @@
     </section>
 
     <footer>
-        <p>© 2024 Nour Skaf</p>
+        <p>© 2026 Nour Skaf</p>
     </footer>
 
     <div id="lightbox" class="lightbox" style="display: none;">
@@ -646,6 +682,31 @@
             prevButton.addEventListener('click', () => {
                 currentIndex = (currentIndex - 1 + carousel.children.length) % carousel.children.length;
                 updateCarousel();
+            });
+
+            // Lightbox: open gallery photos on the page
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const closeLightbox = () => {
+                lightbox.style.display = 'none';
+                lightboxImg.removeAttribute('src');
+            };
+
+            document.querySelectorAll('.photo-gallery a').forEach(link => {
+                link.addEventListener('click', e => {
+                    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+                    e.preventDefault();
+                    lightboxImg.src = link.href;
+                    lightboxImg.alt = link.querySelector('img').alt;
+                    lightbox.style.display = 'flex';
+                });
+            });
+
+            lightbox.addEventListener('click', e => {
+                if (e.target !== lightboxImg) closeLightbox();
+            });
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape') closeLightbox();
             });
 
             // Dot clicks
