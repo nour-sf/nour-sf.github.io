@@ -437,6 +437,109 @@
         .photo-gallery img {
             cursor: pointer;
         }
+        #research > p,
+        #group > p {
+            max-width: 46em;
+        }
+
+        h4 {
+            color: var(--primary-color);
+            font-size: 1.15em;
+            margin: 0;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            padding: 0;
+            margin: 1.5rem 0 2.5rem;
+            list-style-position: inside;
+        }
+
+        section {
+            scroll-margin-top: 200px;
+        }
+
+        .steps strong {
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .steps li {
+            background: var(--light-bg);
+            border-radius: 8px;
+            padding: 1rem 1.2rem;
+        }
+
+        .project {
+            display: grid;
+            grid-template-columns: 5fr 6fr;
+            gap: 2rem;
+            align-items: center;
+            margin: 1.5rem 0 2.5rem;
+        }
+
+        .project figure {
+            margin: 0;
+        }
+
+        .project svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .project-lead {
+            color: #1f6fa8;
+            margin: 0.2rem 0 0.6rem;
+        }
+
+        .members {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .member {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .member p {
+            margin-bottom: 0;
+        }
+
+        .member-photo {
+            flex: none;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: var(--light-bg);
+            border: 2px dashed #9aa8b5;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #5b6b7a;
+        }
+
+        @media (max-width: 768px) {
+            .steps,
+            .project,
+            .members {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .member-photo {
+                width: 100px;
+                height: 100px;
+            }
+        }
     </style>
 </head>
 
@@ -506,51 +609,101 @@
 
     <section id="research">
         <h2>Research</h2>
-        <p align="justify">
-            One of the driving goals of the field of exoplanetary science is to find a planet in the habitable zone,
-            that is capable of hosting life. The technique of direct imaging will play a key role in this search. Even
-            though the current telescopes are unlikely to detect such planets, the next generation of extremely large
-            telescopes and space missions will pave the way towards reaching planets in the habitable zone of nearby
-            stars, within 100 parsecs.
-            My research projects directly address the challenge of direct detection and characterization of exoplanets,
-            through two main axes: the development of instrumentation tools for increasing image quality of adaptive
-            optics (AO) systems, and the understanding of the diversity of exoplanet atmospheres and their formation
-            conditions.
+        <p>
+            A planet is lost in the glare of its star, a little like a firefly beside a lighthouse. To photograph one, we
+            have to block the starlight and correct the blur added by Earth's atmosphere and by the telescope itself. My
+            group develops methods that make these images sharper, and uses them to study how planets form.
         </p>
-        <h3>PhD Thesis</h3>
-        <p align="justify">
-            My PhD thesis, available online, "<a href="https://theses.hal.science/tel-04223333"
-                target="_blank">Self-optimization of adaptive optics and characterization of exoplanetary systems</a>"
-            focuses on three main aspects:
-        </p>
-        <ul>
-            <li>Development of DrWHO algorithm for adaptive optics optimization</li>
-            <li>High-contrast imaging of the Beta Pictoris system</li>
-            <li>Characterization of the atmosphere of the hot Jupiter WASP-127b using HST/WFC3</li>
-        </ul>
 
-        <h3>Research Interests</h3>
-        <p>My research interests include:</p>
-        <ul>
-            <li>Exoplanet atmospheric characterization</li>
-            <li>Data analysis of ground-based direct imaging data</li>
-            <li>Adaptive optics systems</li>
-            <li>Real-Time Control </li>
-            <li>Wavefront sensing and control </li>
-            <li>Direct imaging of exoplanets</li>
-        </ul>
+        <h3>The starting point: DrWHO</h3>
+        <p>
+            Large telescopes correct atmospheric blur with a mirror that changes shape many times per second. The sensor
+            guiding that mirror does not see exactly what the camera sees, so some blur remains. DrWHO, an algorithm I
+            developed during my PhD, uses the camera's own images to fix this.
+        </p>
+        <ol class="steps">
+            <li><strong>Watch</strong> the images as they arrive from the camera.</li>
+            <li><strong>Pick</strong> the sharpest ones, and note what the sensor measured at those moments.</li>
+            <li><strong>Aim</strong> for those conditions from then on, and repeat.</li>
+        </ol>
+
+        <h3>Current projects</h3>
+        <article class="project">
+            <figure><svg viewBox="0 0 480 300" role="img" aria-label="Illustration: blurred starlight enters a photonic lantern, which divides it into several separate optical fibers">
+<defs><radialGradient id="glow"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#bfe0f7" stop-opacity=".8"/><stop offset="1" stop-color="#3498db" stop-opacity="0"/></radialGradient></defs>
+<rect width="480" height="300" rx="8" fill="#1d2b3a"/><circle cx="72" cy="150" r="58" fill="url(#glow)"/>
+<path d="M72 118 L178 143 V157 L72 182 Z" fill="#bfe0f7" opacity=".25"/>
+<path d="M175 141 L285 98 V202 L175 159 Z" fill="#3498db" opacity=".45" stroke="#7fc4f0"/><path d="M285 100 C330 96 340 60 400 60" fill="none" stroke="#7fc4f0" stroke-width="3" opacity="0.56"/><circle cx="414" cy="60" r="9" fill="#fff" opacity="0.35"/><path d="M285 117 C330 114 340 90 400 90" fill="none" stroke="#7fc4f0" stroke-width="3" opacity="0.71"/><circle cx="414" cy="90" r="9" fill="#fff" opacity="0.6"/><path d="M285 134 C330 132 340 120 400 120" fill="none" stroke="#7fc4f0" stroke-width="3" opacity="0.89"/><circle cx="414" cy="120" r="9" fill="#fff" opacity="0.9"/><path d="M285 150 C330 150 340 150 400 150" fill="none" stroke="#7fc4f0" stroke-width="3" opacity="0.95"/><circle cx="414" cy="150" r="9" fill="#fff" opacity="1"/><path d="M285 166 C330 168 340 180 400 180" fill="none" stroke="#7fc4f0" stroke-width="3" opacity="0.80"/><circle cx="414" cy="180" r="9" fill="#fff" opacity="0.75"/><path d="M285 183 C330 186 340 210 400 210" fill="none" stroke="#7fc4f0" stroke-width="3" opacity="0.62"/><circle cx="414" cy="210" r="9" fill="#fff" opacity="0.45"/><path d="M285 200 C330 204 340 240 400 240" fill="none" stroke="#7fc4f0" stroke-width="3" opacity="0.53"/><circle cx="414" cy="240" r="9" fill="#fff" opacity="0.3"/>
+<g font-family="Gill Sans, Gill Sans MT, Arial, sans-serif" font-size="17" fill="#fff" text-anchor="middle"><text x="78" y="282">Starlight</text><text x="230" y="282">Photonic lantern</text><text x="408" y="282">Fibers</text></g></svg></figure>
+            <div>
+                <h4>DrWHO on a photonic lantern</h4>
+                <p class="project-lead">Evan Carrasco, graduate student</p>
+                <p>
+                    A photonic lantern is a small optical device that divides the light from a telescope into several
+                    fibers. The way light spreads among them carries information about what lies very close to the star,
+                    where ordinary cameras struggle. Evan is adapting DrWHO to control how light enters the lantern. The
+                    goal is to look for young planets that are still growing.
+                </p>
+            </div>
+        </article>
+        <article class="project">
+            <figure><svg viewBox="0 0 480 300" role="img" aria-label="Illustration: DrWHO judges the image around a star as a whole; ProfWHO divides it into zones, so that a faint planet stands out in a darkened zone">
+<rect width="480" height="300" rx="8" fill="#1d2b3a"/><circle cx="122" cy="128" r="96" fill="#0f1822" stroke="#7fc4f0" stroke-width="3"/><circle cx="125" cy="158" r="4.5" fill="#bfe0f7" opacity="0.59"/><circle cx="138" cy="151" r="4.5" fill="#bfe0f7" opacity="0.59"/><circle cx="186" cy="92" r="4.5" fill="#bfe0f7" opacity="0.81"/><circle cx="132" cy="184" r="4.5" fill="#bfe0f7" opacity="0.52"/><circle cx="140" cy="207" r="4.5" fill="#bfe0f7" opacity="0.85"/><circle cx="148" cy="59" r="4.5" fill="#bfe0f7" opacity="0.47"/><circle cx="99" cy="186" r="4.5" fill="#bfe0f7" opacity="0.79"/><circle cx="170" cy="66" r="4.5" fill="#bfe0f7" opacity="0.40"/><circle cx="70" cy="87" r="4.5" fill="#bfe0f7" opacity="0.65"/><circle cx="145" cy="176" r="4.5" fill="#bfe0f7" opacity="0.40"/><circle cx="81" cy="115" r="4.5" fill="#bfe0f7" opacity="0.90"/><circle cx="51" cy="93" r="4.5" fill="#bfe0f7" opacity="0.86"/><circle cx="72" cy="125" r="4.5" fill="#bfe0f7" opacity="0.71"/><circle cx="91" cy="142" r="4.5" fill="#bfe0f7" opacity="0.53"/><circle cx="132" cy="103" r="4.5" fill="#bfe0f7" opacity="0.38"/><circle cx="93" cy="98" r="4.5" fill="#bfe0f7" opacity="0.67"/><circle cx="158" cy="127" r="4.5" fill="#bfe0f7" opacity="0.60"/><circle cx="114" cy="173" r="4.5" fill="#bfe0f7" opacity="0.80"/><circle cx="147" cy="111" r="4.5" fill="#bfe0f7" opacity="0.39"/><circle cx="105" cy="159" r="4.5" fill="#bfe0f7" opacity="0.63"/><circle cx="187" cy="146" r="4.5" fill="#bfe0f7" opacity="0.89"/><circle cx="189" cy="108" r="4.5" fill="#bfe0f7" opacity="0.93"/><circle cx="52" cy="172" r="4.5" fill="#bfe0f7" opacity="0.72"/><circle cx="139" cy="90" r="4.5" fill="#bfe0f7" opacity="0.46"/><circle cx="60" cy="185" r="4.5" fill="#bfe0f7" opacity="0.55"/><circle cx="157" cy="192" r="4.5" fill="#bfe0f7" opacity="0.57"/><circle cx="172" cy="122" r="4.5" fill="#bfe0f7" opacity="0.47"/><circle cx="148" cy="138" r="4.5" fill="#bfe0f7" opacity="0.45"/><circle cx="107" cy="98" r="4.5" fill="#bfe0f7" opacity="0.37"/><circle cx="51" cy="115" r="4.5" fill="#bfe0f7" opacity="0.60"/><circle cx="171" cy="140" r="4.5" fill="#bfe0f7" opacity="0.50"/><circle cx="180" cy="80" r="4.5" fill="#bfe0f7" opacity="0.65"/><circle cx="175" cy="102" r="4.5" fill="#bfe0f7" opacity="0.94"/><circle cx="81" cy="68" r="4.5" fill="#bfe0f7" opacity="0.80"/><circle cx="92" cy="129" r="4.5" fill="#bfe0f7" opacity="0.48"/><circle cx="162" cy="108" r="4.5" fill="#bfe0f7" opacity="0.74"/><circle cx="144" cy="76" r="4.5" fill="#bfe0f7" opacity="0.74"/><circle cx="197" cy="166" r="4.5" fill="#bfe0f7" opacity="0.93"/><circle cx="83" cy="83" r="4.5" fill="#bfe0f7" opacity="0.80"/><circle cx="203" cy="130" r="4.5" fill="#bfe0f7" opacity="0.36"/><circle cx="164" cy="88" r="4.5" fill="#bfe0f7" opacity="0.88"/><circle cx="84" cy="197" r="4.5" fill="#bfe0f7" opacity="0.81"/><circle cx="66" cy="138" r="4.5" fill="#bfe0f7" opacity="0.37"/><circle cx="45" cy="133" r="4.5" fill="#bfe0f7" opacity="0.71"/><circle cx="152" cy="164" r="4.5" fill="#bfe0f7" opacity="0.81"/><circle cx="172" cy="157" r="4.5" fill="#bfe0f7" opacity="0.58"/><circle cx="122" cy="128" r="17" fill="#fff"/><circle cx="358" cy="128" r="96" fill="#0f1822" stroke="#7fc4f0" stroke-width="1.5"/><circle cx="361" cy="158" r="4.5" fill="#bfe0f7" opacity="0.59"/><circle cx="374" cy="151" r="4.5" fill="#bfe0f7" opacity="0.59"/><circle cx="422" cy="92" r="4.5" fill="#bfe0f7" opacity="0.10"/><circle cx="368" cy="184" r="4.5" fill="#bfe0f7" opacity="0.52"/><circle cx="376" cy="207" r="4.5" fill="#bfe0f7" opacity="0.85"/><circle cx="384" cy="59" r="4.5" fill="#bfe0f7" opacity="0.47"/><circle cx="335" cy="186" r="4.5" fill="#bfe0f7" opacity="0.79"/><circle cx="406" cy="66" r="4.5" fill="#bfe0f7" opacity="0.05"/><circle cx="306" cy="87" r="4.5" fill="#bfe0f7" opacity="0.65"/><circle cx="381" cy="176" r="4.5" fill="#bfe0f7" opacity="0.40"/><circle cx="317" cy="115" r="4.5" fill="#bfe0f7" opacity="0.90"/><circle cx="287" cy="93" r="4.5" fill="#bfe0f7" opacity="0.86"/><circle cx="308" cy="125" r="4.5" fill="#bfe0f7" opacity="0.71"/><circle cx="327" cy="142" r="4.5" fill="#bfe0f7" opacity="0.53"/><circle cx="368" cy="103" r="4.5" fill="#bfe0f7" opacity="0.38"/><circle cx="329" cy="98" r="4.5" fill="#bfe0f7" opacity="0.67"/><circle cx="394" cy="127" r="4.5" fill="#bfe0f7" opacity="0.07"/><circle cx="350" cy="173" r="4.5" fill="#bfe0f7" opacity="0.80"/><circle cx="383" cy="111" r="4.5" fill="#bfe0f7" opacity="0.05"/><circle cx="341" cy="159" r="4.5" fill="#bfe0f7" opacity="0.63"/><circle cx="423" cy="146" r="4.5" fill="#bfe0f7" opacity="0.89"/><circle cx="425" cy="108" r="4.5" fill="#bfe0f7" opacity="0.11"/><circle cx="288" cy="172" r="4.5" fill="#bfe0f7" opacity="0.72"/><circle cx="375" cy="90" r="4.5" fill="#bfe0f7" opacity="0.46"/><circle cx="296" cy="185" r="4.5" fill="#bfe0f7" opacity="0.55"/><circle cx="393" cy="192" r="4.5" fill="#bfe0f7" opacity="0.57"/><circle cx="408" cy="122" r="4.5" fill="#bfe0f7" opacity="0.06"/><circle cx="384" cy="138" r="4.5" fill="#bfe0f7" opacity="0.45"/><circle cx="343" cy="98" r="4.5" fill="#bfe0f7" opacity="0.37"/><circle cx="287" cy="115" r="4.5" fill="#bfe0f7" opacity="0.60"/><circle cx="407" cy="140" r="4.5" fill="#bfe0f7" opacity="0.50"/><circle cx="416" cy="80" r="4.5" fill="#bfe0f7" opacity="0.08"/><circle cx="411" cy="102" r="4.5" fill="#bfe0f7" opacity="0.11"/><circle cx="317" cy="68" r="4.5" fill="#bfe0f7" opacity="0.80"/><circle cx="328" cy="129" r="4.5" fill="#bfe0f7" opacity="0.48"/><circle cx="398" cy="108" r="4.5" fill="#bfe0f7" opacity="0.09"/><circle cx="380" cy="76" r="4.5" fill="#bfe0f7" opacity="0.74"/><circle cx="433" cy="166" r="4.5" fill="#bfe0f7" opacity="0.93"/><circle cx="319" cy="83" r="4.5" fill="#bfe0f7" opacity="0.80"/><circle cx="439" cy="130" r="4.5" fill="#bfe0f7" opacity="0.36"/><circle cx="400" cy="88" r="4.5" fill="#bfe0f7" opacity="0.11"/><circle cx="320" cy="197" r="4.5" fill="#bfe0f7" opacity="0.81"/><circle cx="302" cy="138" r="4.5" fill="#bfe0f7" opacity="0.37"/><circle cx="281" cy="133" r="4.5" fill="#bfe0f7" opacity="0.71"/><circle cx="388" cy="164" r="4.5" fill="#bfe0f7" opacity="0.81"/><circle cx="408" cy="157" r="4.5" fill="#bfe0f7" opacity="0.58"/><line x1="376" y1="128" x2="454" y2="128" stroke="#7fc4f0" stroke-width="1.5"/><line x1="367" y1="144" x2="406" y2="211" stroke="#7fc4f0" stroke-width="1.5"/><line x1="349" y1="144" x2="310" y2="211" stroke="#7fc4f0" stroke-width="1.5"/><line x1="340" y1="128" x2="262" y2="128" stroke="#7fc4f0" stroke-width="1.5"/><line x1="349" y1="112" x2="310" y2="45" stroke="#7fc4f0" stroke-width="1.5"/><line x1="367" y1="112" x2="406" y2="45" stroke="#7fc4f0" stroke-width="1.5"/><circle cx="410" cy="98" r="6" fill="#ffb454"/><circle cx="358" cy="128" r="17" fill="#fff"/>
+<g font-family="Gill Sans, Gill Sans MT, Arial, sans-serif" font-size="17" fill="#fff" text-anchor="middle"><text x="122" y="256">DrWHO</text><text x="358" y="256">ProfWHO</text></g>
+<g font-family="Gill Sans, Gill Sans MT, Arial, sans-serif" font-size="16" fill="#bfe0f7" text-anchor="middle"><text x="122" y="280">whole image</text><text x="358" y="280">zone by zone</text></g></svg></figure>
+            <div>
+                <h4>From DrWHO to ProfWHO</h4>
+                <p class="project-lead">Chase Urasaki, graduate student</p>
+                <p>
+                    DrWHO gives each image a single score. But a planet occupies only one small spot, and the best
+                    correction for that spot may not be the best for the whole image. Chase is developing ProfWHO, which
+                    divides the image into zones and improves each one. The goal is to darken the areas around the star
+                    where a planet could be hiding.
+                </p>
+            </div>
+        </article>
+
+        <h3>PhD thesis</h3>
+        <p>
+            <a href="https://theses.hal.science/tel-04223333" target="_blank">Self-optimization of adaptive optics and
+                characterization of exoplanetary systems</a> (2023) covers the development of DrWHO, imaging of the Beta
+            Pictoris system, and the atmosphere of the hot Jupiter WASP-127b.
+        </p>
     </section>
 
     <section id="group">
         <h2>Group</h2>
-        <p align="justify">
+        <p>
             I am starting a research group at the Institute for Astronomy in Hilo, Hawaiʻi. We work on the direct imaging
             of exoplanets, combining wavefront control and adaptive optics development with observations of young planets
             and their atmospheres.
         </p>
 
+        <h3>Members</h3>
+        <div class="members">
+            <article class="member">
+                <div class="member-photo" aria-hidden="true">Photo</div>
+                <div>
+                    <h4>Evan Carrasco</h4>
+                    <p class="project-lead">Graduate student</p>
+                    <p>Evan is spending a year adapting DrWHO to a photonic lantern, to search for young planets very close to
+                        their stars.</p>
+                </div>
+            </article>
+            <article class="member">
+                <div class="member-photo" aria-hidden="true">Photo</div>
+                <div>
+                    <h4>Chase Urasaki</h4>
+                    <p class="project-lead">Graduate student</p>
+                    <p>Chase is developing ProfWHO, the next version of DrWHO, which improves images of planetary systems zone
+                        by zone.</p>
+                </div>
+            </article>
+        </div>
+        <p>Read more about both projects on the <a href="#research">Research page</a>.</p>
+
         <h3>Join us</h3>
-        <p align="justify">
+        <p>
             I am recruiting. If you are interested in adaptive optics, high-contrast imaging, or exoplanet observations,
             write to me at <a href="mailto:nskaf@hawaii.edu">nskaf@hawaii.edu</a> with your CV and a few lines about what
             you would like to work on.
