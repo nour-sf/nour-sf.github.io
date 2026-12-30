@@ -5,6 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nour Skaf - Astronomer</title>
+    <meta name="description" content="Nour Skaf is an Assistant Professor at the Institute for Astronomy, University of Hawaiʻi, working on direct imaging of exoplanets, adaptive optics and wavefront control.">
+    <link rel="canonical" href="https://nour-sf.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Nour Skaf - Astronomer">
+    <meta property="og:description" content="Nour Skaf is an Assistant Professor at the Institute for Astronomy, University of Hawaiʻi, working on direct imaging of exoplanets, adaptive optics and wavefront control.">
+    <meta property="og:url" content="https://nour-sf.github.io/">
+    <meta property="og:image" content="https://nour-sf.github.io/images/preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
     <style>
         :root {
             --primary-color: #2c3e50;
@@ -35,7 +46,8 @@
             padding: 2rem;
             text-align: center;
             position: relative;
-            min-height: 100vh;
+            min-height: 60vh;
+            box-sizing: border-box;
             display: flex;
             align-items: center;
             justify-content: flex-start;
@@ -114,21 +126,55 @@
         /* Even smaller screens */
         @media (max-width: 480px) {
             nav {
-                flex-direction: column;
-                align-items: stretch;
                 padding: 0.3rem;
+                gap: 2px;
             }
 
             nav a {
-                margin: 2px 5px;
-                text-align: center;
-                padding: 0.7rem;
+                flex: 1 1 auto;
+                min-width: 0;
+                padding: 0.6rem 0.3rem;
+                font-size: 0.85rem;
             }
         }
 
         nav,
         section {
             box-sizing: border-box;
+        }
+
+        header[hidden] {
+            display: none;
+        }
+
+        .profile-text h1 {
+            color: white;
+            font-size: 2.2em;
+            margin: 0 0 0.5rem;
+        }
+
+        .profile-text p {
+            margin: 0.3rem 0;
+        }
+
+        .profile-text .tagline {
+            font-size: 1.2em;
+            max-width: 32em;
+            margin: 1rem 0 1.2rem;
+        }
+
+        .join-button {
+            display: inline-block;
+            background: #1f6fa8;
+            color: white;
+            text-decoration: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+        }
+
+        .join-button:hover,
+        .join-button:focus {
+            background: #185a89;
         }
 
         section {
@@ -175,8 +221,8 @@
         }
 
         .profile-image {
-            width: 400px;
-            height: 400px;
+            width: 300px;
+            height: 300px;
             border-radius: 50%;
             object-fit: cover;
             border: 4px solid white;
@@ -206,8 +252,8 @@
             }
 
             .profile-image {
-                width: 300px;
-                height: 300px;
+                width: 200px;
+                height: 200px;
             }
         }
 
@@ -218,8 +264,8 @@
             }
 
             .profile-image {
-                width: 250px;
-                height: 250px;
+                width: 170px;
+                height: 170px;
             }
         }
 
@@ -395,18 +441,6 @@
 </head>
 
 <body>
-    <header>
-        <div class="profile-container">
-            <img src="images/profile_nour_computer.png" alt="Nour Skaf" class="profile-image">
-            <div class="profile-text">
-                <p style="font-size: 2em; font-weight: bold;">Nour Skaf</p>
-                <p>Astronomer | Exoplanet Scientist</p>
-                <p>Assistant Professor</p>
-                <p>Institute for Astronomy, University of Hawaiʻi</p>
-            </div>
-        </div>
-    </header>
-
     <nav>
         <a href="#about" class="nav-link active">About</a>
         <a href="#research" class="nav-link">Research</a>
@@ -415,6 +449,20 @@
         <a href="#photography" class="nav-link">Photography</a>
     </nav>
 
+    <header>
+        <div class="profile-container">
+            <img src="images/profile_nour_computer.jpg" alt="Nour Skaf" class="profile-image">
+            <div class="profile-text">
+                <h1>Nour Skaf</h1>
+                <p>Astronomer | Exoplanet Scientist</p>
+                <p>Assistant Professor</p>
+                <p>Institute for Astronomy, University of Hawaiʻi</p>
+                <p class="tagline">I develop wavefront control methods and use them to image planets around other stars.</p>
+                <a href="#group" class="join-button">Join the group</a>
+            </div>
+        </div>
+    </header>
+
     <section id="about" class="active">
         <h2>About</h2>
         <p align="justify">I am an Assistant Professor at the Institute for Astronomy, University of Hawaiʻi. I work on the
@@ -422,8 +470,8 @@
             high-contrast imaging, and I use ground- and space-based telescopes to study how planets form and what their
             atmospheres are made of.</p>
 
-        <p align="justify">I am building a research group in Hilo and I am recruiting. See the Group tab for how to get
-            in touch.</p>
+        <p align="justify">I am building a research group in Hilo and I am recruiting. See the <a href="#group">Group page</a> for how
+            to get in touch.</p>
 
         <p align="justify">
             You can find my publications on <a
@@ -446,7 +494,6 @@
         <h3>Contact Information</h3>
         <p>
             <strong>Email:</strong><br>
-            <a href="mailto:nour.skaf@gmail.com">nour.skaf@gmail.com</a><br>
             <a href="mailto:nskaf@hawaii.edu">nskaf@hawaii.edu</a>
         </p>
 
@@ -549,17 +596,17 @@
 
         <div class="carousel-container">
             <div class="carousel">
-                <img src="images/photography/full-res/carlos_cass.jpg" alt="Carlos Cassini">
-                <img src="images/photography/full-res/auroras_SC.jpg" alt="Aurora at Santa Cruz">
-                <img src="images/photography/full-res/tube_pink.jpg" alt="Pink Telescope Tube">
-                <img src="images/photography/full-res/tube_ks1.jpg" alt="Telescope KS1">
-                <img src="images/photography/full-res/tube_k1.jpg" alt="Telescope K1">
-                <img src="images/photography/full-res/sunset_ocean.jpg" alt="Ocean Sunset">
-                <img src="images/photography/full-res/sunrise_Milkyway.jpg" alt="Milky Way at Sunrise">
-                <img src="images/photography/full-res/subaru_keck_jp_lgs.jpg" alt="Subaru Keck Telescope">
-                <img src="images/photography/full-res/seabright_moonrise.jpg" alt="Moonrise at Seabright">
-                <img src="images/photography/full-res/Nour_Skaf_miroirs-sabliers.jpg" alt="Mirrors and Hourglasses">
-                <img src="images/photography/full-res/eclipse_2024.jpg" alt="Solar Eclipse 2024">
+                <img loading="lazy" src="images/photography/full-res/carlos_cass.jpg" alt="Carlos Cassini">
+                <img loading="lazy" src="images/photography/full-res/auroras_SC.jpg" alt="Aurora at Santa Cruz">
+                <img loading="lazy" src="images/photography/full-res/tube_pink.jpg" alt="Pink Telescope Tube">
+                <img loading="lazy" src="images/photography/full-res/tube_ks1.jpg" alt="Telescope KS1">
+                <img loading="lazy" src="images/photography/full-res/tube_k1.jpg" alt="Telescope K1">
+                <img loading="lazy" src="images/photography/full-res/sunset_ocean.jpg" alt="Ocean Sunset">
+                <img loading="lazy" src="images/photography/full-res/sunrise_Milkyway.jpg" alt="Milky Way at Sunrise">
+                <img loading="lazy" src="images/photography/full-res/subaru_keck_jp_lgs.jpg" alt="Subaru Keck Telescope">
+                <img loading="lazy" src="images/photography/full-res/seabright_moonrise.jpg" alt="Moonrise at Seabright">
+                <img loading="lazy" src="images/photography/full-res/Nour_Skaf_miroirs-sabliers.jpg" alt="Mirrors and Hourglasses">
+                <img loading="lazy" src="images/photography/full-res/eclipse_2024.jpg" alt="Solar Eclipse 2024">
             </div>
             <button class="carousel-button prev">&#10094;</button>
             <button class="carousel-button next">&#10095;</button>
@@ -580,37 +627,37 @@
 
         <div class="photo-gallery">
             <a href="images/photography/full-res/auroras_SC.jpg">
-                <img src="images/photography/thumbnails/auroras_SC.jpg" alt="Aurora at Santa Cruz">
+                <img loading="lazy" src="images/photography/thumbnails/auroras_SC.jpg" alt="Aurora at Santa Cruz">
             </a>
             <a href="images/photography/full-res/carlos_cass.jpg">
-                <img src="images/photography/thumbnails/carlos_cass.jpg" alt="Carlos Cassini">
+                <img loading="lazy" src="images/photography/thumbnails/carlos_cass.jpg" alt="Carlos Cassini">
             </a>
             <a href="images/photography/full-res/tube_pink.jpg">
-                <img src="images/photography/thumbnails/tube_pink.jpg" alt="Pink Telescope Tube">
+                <img loading="lazy" src="images/photography/thumbnails/tube_pink.jpg" alt="Pink Telescope Tube">
             </a>
             <a href="images/photography/full-res/tube_ks1.jpg">
-                <img src="images/photography/thumbnails/tube_ks1.jpg" alt="Telescope KS1">
+                <img loading="lazy" src="images/photography/thumbnails/tube_ks1.jpg" alt="Telescope KS1">
             </a>
             <a href="images/photography/full-res/tube_k1.jpg">
-                <img src="images/photography/thumbnails/tube_k1.jpg" alt="Telescope K1">
+                <img loading="lazy" src="images/photography/thumbnails/tube_k1.jpg" alt="Telescope K1">
             </a>
             <a href="images/photography/full-res/sunset_ocean.jpg">
-                <img src="images/photography/thumbnails/sunset_ocean.jpg" alt="Ocean Sunset">
+                <img loading="lazy" src="images/photography/thumbnails/sunset_ocean.jpg" alt="Ocean Sunset">
             </a>
             <a href="images/photography/full-res/sunrise_Milkyway.jpg">
-                <img src="images/photography/thumbnails/sunrise_Milkyway.jpg" alt="Milky Way at Sunrise">
+                <img loading="lazy" src="images/photography/thumbnails/sunrise_Milkyway.jpg" alt="Milky Way at Sunrise">
             </a>
             <a href="images/photography/full-res/subaru_keck_jp_lgs.jpg">
-                <img src="images/photography/thumbnails/subaru_keck_jp_lgs.jpg" alt="Subaru Keck Telescope">
+                <img loading="lazy" src="images/photography/thumbnails/subaru_keck_jp_lgs.jpg" alt="Subaru Keck Telescope">
             </a>
             <a href="images/photography/full-res/seabright_moonrise.jpg">
-                <img src="images/photography/thumbnails/seabright_moonrise.jpg" alt="Moonrise at Seabright">
+                <img loading="lazy" src="images/photography/thumbnails/seabright_moonrise.jpg" alt="Moonrise at Seabright">
             </a>
             <a href="images/photography/full-res/Nour_Skaf_miroirs-sabliers.jpg">
-                <img src="images/photography/thumbnails/Nour_Skaf_miroirs-sabliers.jpg" alt="Mirrors and Hourglasses">
+                <img loading="lazy" src="images/photography/thumbnails/Nour_Skaf_miroirs-sabliers.jpg" alt="Mirrors and Hourglasses">
             </a>
             <a href="images/photography/full-res/eclipse_2024.jpg">
-                <img src="images/photography/thumbnails/eclipse_2024.jpg" alt="Solar Eclipse 2024">
+                <img loading="lazy" src="images/photography/thumbnails/eclipse_2024.jpg" alt="Solar Eclipse 2024">
             </a>
         </div>
     </section>
@@ -629,33 +676,29 @@
             // Get all navigation links
             const navLinks = document.querySelectorAll('.nav-link');
 
-            // Add click event listener to each link
-            navLinks.forEach(link => {
-                link.addEventListener('click', function (e) {
+            // Show one section; the photo header appears only on About
+            function showSection(id) {
+                const section = document.getElementById(id);
+                if (!section || section.tagName !== 'SECTION') return;
+                document.querySelectorAll('section').forEach(s => s.classList.toggle('active', s === section));
+                navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${id}`));
+                document.querySelector('header').hidden = id !== 'about';
+                window.scrollTo(0, 0);
+            }
+
+            document.querySelectorAll('a[href^="#"]').forEach(link => {
+                link.addEventListener('click', e => {
                     e.preventDefault();
-
-                    // Remove active class from all links and sections
-                    navLinks.forEach(l => l.classList.remove('active'));
-                    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
-
-                    // Add active class to clicked link
-                    this.classList.add('active');
-
-                    // Show corresponding section
-                    const sectionId = this.getAttribute('href').substring(1);
-                    document.getElementById(sectionId).classList.add('active');
-
-                    // Update URL hash without scrolling
-                    history.pushState(null, null, `#${sectionId}`);
+                    const hash = link.getAttribute('href');
+                    if (hash !== window.location.hash) history.pushState(null, '', hash);
+                    showSection(hash.substring(1));
                 });
             });
 
-            // Handle direct URL access with hash
-            if (window.location.hash) {
-                const hash = window.location.hash.substring(1);
-                const link = document.querySelector(`a[href="#${hash}"]`);
-                if (link) link.click();
-            }
+            // Direct links and the browser's back button
+            const showFromUrl = () => showSection(window.location.hash.substring(1) || 'about');
+            window.addEventListener('popstate', showFromUrl);
+            showFromUrl();
 
             const carousel = document.querySelector('.carousel');
             const prevButton = document.querySelector('.prev');
