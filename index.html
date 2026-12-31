@@ -495,6 +495,11 @@
             border-radius: 8px;
         }
 
+        .project img[src*="spectrum"] {
+            border: 1px solid #d5dbe1;
+            box-sizing: border-box;
+        }
+
         .project figcaption {
             font-size: 0.9em;
             color: #5b6b7a;
@@ -646,7 +651,7 @@
     <section id="research">
         <h2>Research</h2>
         <div class="story-opening">
-            <p class="story-question">Is our solar system one of a kind?</p>
+            <p class="story-question">Who are we, among so many worlds?</p>
             <p>
                 Until 1995, we knew of no planet around another Sun-like star. Today we know of thousands, far more
                 diverse than those of our solar system. They raise questions that are all connected:
@@ -659,42 +664,23 @@
             </ul>
         </div>
         <p>
-            One day, we hope to photograph a planet like Earth around a nearby star and study its air. Three lines of work
-            take us there: detecting more planets, understanding how they form, and reading their atmospheres.
+            One day, we hope to photograph a planet like Earth around a nearby star and study its air. Four lines of work
+            take us there: controlling speckles, detecting more planets, understanding how they form, and reading their
+            atmospheres.
         </p>
 
-        <h3>1. Detecting more planets</h3>
+        <h3>1. Controlling speckles</h3>
         <p>
-            Most known planets were found indirectly, and many orbit very close to their stars. Giant planets about as far
-            out as Jupiter and Saturn remain largely unexplored. Direct imaging, or photographing the planet itself, can
-            reveal them. For that, we need to know where to look, and then be able to see.
+            Most known planets were found indirectly, and many orbit very close to their stars. Direct imaging, or
+            photographing the planet itself, can reveal others farther out. But it is like trying to spot, from Hawaiʻi, a
+            candle beside a lighthouse in California. The starlight scatters into bright specks, called speckles, that hide or
+            mimic planets.
         </p>
-        <article class="project">
-            <figure><svg viewBox="0 0 480 300" role="img" aria-label="Illustration: an unseen planet pulls on its star, so that the star follows a wavy path across the sky instead of a straight line">
-<rect width="480" height="300" rx="8" fill="#1d2b3a"/>
-<circle cx="122" cy="135" r="86" fill="none" stroke="#7fc4f0" stroke-width="1.5" stroke-dasharray="5 6"/><circle cx="122" cy="135" r="15" fill="none" stroke="#7fc4f0" stroke-width="1.5"/>
-<circle cx="111" cy="146" r="22" fill="#ffd9a0"/><circle cx="183" cy="74" r="9" fill="#ffb454"/>
-<path d="M272 195L452 75" stroke="#7fc4f0" stroke-width="1.5" stroke-dasharray="5 6"/><polyline points="272.0,195.0 275.7,195.6 279.3,196.1 282.8,196.5 286.1,196.6 289.2,196.5 292.2,196.0 294.8,195.1 297.2,193.8 299.3,192.1 301.2,190.0 302.7,187.5 304.1,184.6 305.3,181.5 306.3,178.1 307.2,174.6 308.0,171.0 308.8,167.4 309.7,163.9 310.7,160.5 311.9,157.4 313.3,154.5 314.8,152.0 316.7,149.9 318.8,148.2 321.2,146.9 323.8,146.0 326.8,145.5 329.9,145.4 333.2,145.5 336.7,145.9 340.3,146.4 344.0,147.0 347.7,147.6 351.3,148.1 354.8,148.5 358.1,148.6 361.2,148.5 364.2,148.0 366.8,147.1 369.2,145.8 371.3,144.1 373.2,142.0 374.7,139.5 376.1,136.6 377.3,133.5 378.3,130.1 379.2,126.6 380.0,123.0 380.8,119.4 381.7,115.9 382.7,112.5 383.9,109.4 385.3,106.5 386.8,104.0 388.7,101.9 390.8,100.2 393.2,98.9 395.8,98.0 398.8,97.5 401.9,97.4 405.2,97.5 408.7,97.9 412.3,98.4 416.0,99.0 419.7,99.6 423.3,100.1 426.8,100.5 430.1,100.6 433.2,100.5 436.2,100.0 438.8,99.1 441.2,97.8 443.3,96.1 445.2,94.0 446.7,91.5 448.1,88.6 449.3,85.5 450.3,82.1 451.2,78.6 452.0,75.0" fill="none" stroke="#ffd9a0" stroke-width="3.5"/>
-<g font-family="Gill Sans, Gill Sans MT, Arial, sans-serif" font-size="17" fill="#fff" text-anchor="middle"><text x="122" y="282">Star and planet</text><text x="362" y="282">Star's path on the sky</text></g></svg></figure>
-            <div>
-                <h4>Where to look: new planets from Gaia</h4>
-                <p>
-                    The Gaia space telescope measures the positions of stars so precisely that it can detect the wobble
-                    caused by an orbiting planet. Its fourth data release, in December 2026, brought
-                    <a href="https://arxiv.org/abs/2612.15775" target="_blank">nearly 10,000 planet candidates</a>. Some of
-                    them can be observed with direct imaging. We can follow these up to confirm the planets, measure their
-                    light and learn what they are like.
-                </p>
-            </div>
-        </article>
-        <h4>How to see: controlling speckles</h4>
         <p>
-            Photographing a planet is like trying to spot, from Hawaiʻi, a candle beside a lighthouse in California. The
-            starlight scatters into bright specks, called speckles, that hide or mimic planets. Controlling them is the heart
-            of my group's work. It builds on DrWHO, an algorithm I developed during my PhD and
-            <a href="https://doi.org/10.1051/0004-6361/202141514" target="_blank">tested at the Subaru Telescope</a>. DrWHO
-            watches the camera's images, picks the sharpest ones, and steers the telescope's correction toward the conditions
-            that produced them. Two projects now take it further.
+            Controlling speckles is the heart of my group's work. It builds on DrWHO, an algorithm I developed during my PhD
+            and <a href="https://doi.org/10.1051/0004-6361/202141514" target="_blank">tested at the Subaru Telescope</a>.
+            DrWHO watches the camera's images, picks the sharpest ones, and steers the telescope's correction toward the
+            conditions that produced them. Two projects now take it further.
         </p>
         <article class="project">
             <figure><svg viewBox="0 0 480 300" role="img" aria-label="Illustration: blurred starlight enters a photonic lantern, which divides it into several separate optical fibers">
@@ -731,7 +717,31 @@
             </div>
         </article>
 
-        <h3>2. Understanding how planets form</h3>
+        <h3>2. Detecting more planets</h3>
+        <p>
+            Sharper images are most useful when we know where to look. Giant planets about as far out as Jupiter and Saturn
+            remain largely unexplored, and a new map of the sky is pointing to many of them.
+        </p>
+        <article class="project">
+            <figure><svg viewBox="0 0 480 300" role="img" aria-label="Illustration: an unseen planet pulls on its star, so that the star follows a wavy path across the sky instead of a straight line">
+<rect width="480" height="300" rx="8" fill="#1d2b3a"/>
+<circle cx="122" cy="135" r="86" fill="none" stroke="#7fc4f0" stroke-width="1.5" stroke-dasharray="5 6"/><circle cx="122" cy="135" r="15" fill="none" stroke="#7fc4f0" stroke-width="1.5"/>
+<circle cx="111" cy="146" r="22" fill="#ffd9a0"/><circle cx="183" cy="74" r="9" fill="#ffb454"/>
+<path d="M272 195L452 75" stroke="#7fc4f0" stroke-width="1.5" stroke-dasharray="5 6"/><polyline points="272.0,195.0 275.7,195.6 279.3,196.1 282.8,196.5 286.1,196.6 289.2,196.5 292.2,196.0 294.8,195.1 297.2,193.8 299.3,192.1 301.2,190.0 302.7,187.5 304.1,184.6 305.3,181.5 306.3,178.1 307.2,174.6 308.0,171.0 308.8,167.4 309.7,163.9 310.7,160.5 311.9,157.4 313.3,154.5 314.8,152.0 316.7,149.9 318.8,148.2 321.2,146.9 323.8,146.0 326.8,145.5 329.9,145.4 333.2,145.5 336.7,145.9 340.3,146.4 344.0,147.0 347.7,147.6 351.3,148.1 354.8,148.5 358.1,148.6 361.2,148.5 364.2,148.0 366.8,147.1 369.2,145.8 371.3,144.1 373.2,142.0 374.7,139.5 376.1,136.6 377.3,133.5 378.3,130.1 379.2,126.6 380.0,123.0 380.8,119.4 381.7,115.9 382.7,112.5 383.9,109.4 385.3,106.5 386.8,104.0 388.7,101.9 390.8,100.2 393.2,98.9 395.8,98.0 398.8,97.5 401.9,97.4 405.2,97.5 408.7,97.9 412.3,98.4 416.0,99.0 419.7,99.6 423.3,100.1 426.8,100.5 430.1,100.6 433.2,100.5 436.2,100.0 438.8,99.1 441.2,97.8 443.3,96.1 445.2,94.0 446.7,91.5 448.1,88.6 449.3,85.5 450.3,82.1 451.2,78.6 452.0,75.0" fill="none" stroke="#ffd9a0" stroke-width="3.5"/>
+<g font-family="Gill Sans, Gill Sans MT, Arial, sans-serif" font-size="17" fill="#fff" text-anchor="middle"><text x="122" y="282">Star and planet</text><text x="362" y="282">Star's path on the sky</text></g></svg></figure>
+            <div>
+                <h4>New planets from Gaia</h4>
+                <p>
+                    The Gaia space telescope measures the positions of stars so precisely that it can detect the wobble
+                    caused by an orbiting planet. Its fourth data release, in December 2026, brought
+                    <a href="https://arxiv.org/abs/2612.15775" target="_blank">nearly 10,000 planet candidates</a>. Some of
+                    them can be observed with direct imaging. We can follow these up to confirm the planets, measure their
+                    light and learn what they are like.
+                </p>
+            </div>
+        </article>
+
+        <h3>3. Understanding how planets form</h3>
         <article class="project">
             <figure><img src="images/research/beta-pictoris.jpg" alt="Two infrared images of the disk around Beta Pictoris, seen edge-on, with four clumps of dust circled" loading="lazy">
                 <figcaption>The disk of Beta Pictoris in infrared light, processed in two ways. Skaf et al. 2023</figcaption></figure>
@@ -746,15 +756,11 @@
             </div>
         </article>
 
-        <h3>3. Reading their atmospheres</h3>
+        <h3>4. Reading their atmospheres</h3>
         <article class="project">
-            <figure><svg viewBox="0 0 480 300" role="img" aria-label="Illustration: starlight filters through the atmosphere of a planet, and the resulting spectrum shows a peak caused by water">
-<rect width="480" height="300" rx="8" fill="#1d2b3a"/><clipPath id="c"><rect width="480" height="300" rx="8"/></clipPath>
-<circle cx="-30" cy="140" r="110" fill="#ffd9a0" clip-path="url(#c)"/>
-<g stroke="#ffd9a0" stroke-width="2" opacity=".6"><path d="M88 96H262M88 184H262"/></g>
-<circle cx="172" cy="140" r="49" fill="#7fc4f0" opacity=".45"/><circle cx="172" cy="140" r="37" fill="#2f6f9f"/>
-<path d="M296 70V205H466" fill="none" stroke="#bfe0f7" stroke-width="1.5"/><polyline points="300,170 304,177 308,170 312,169 316,175 320,167 324,162 328,171 332,173 336,167 340,173 344,174 348,162 352,159 356,162 360,151 364,144 368,145 372,135 376,118 380,115 384,111 388,101 392,107 396,121 400,123 404,129 408,144 412,147 416,146 420,159 424,166 428,163 432,170 436,176 440,168 444,165 448,172 452,168 456,165 460,174" fill="none" stroke="#ffb454" stroke-width="3"/>
-<g font-family="Gill Sans, Gill Sans MT, Arial, sans-serif" font-size="17" fill="#fff" text-anchor="middle"><text x="388" y="90">Water</text><text x="38" y="282">Star</text><text x="172" y="282">Atmosphere</text><text x="382" y="282">Spectrum</text></g></svg></figure>
+            <figure><img src="images/research/wasp-127b-spectrum.jpg" alt="Spectrum of the planet WASP-127 b between 1.1 and 1.7 micrometers, with the peak caused by water circled in red" loading="lazy">
+                <figcaption>Light filtered by the atmosphere of WASP-127 b. The circle marks the signal of water. Skaf et al.
+                    2020</figcaption></figure>
             <div>
                 <h4>Water on hot Jupiters</h4>
                 <p>
