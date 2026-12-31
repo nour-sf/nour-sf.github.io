@@ -448,28 +448,57 @@
             margin: 0;
         }
 
-        .steps {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
-            padding: 0;
-            margin: 1.5rem 0 2.5rem;
-            list-style-position: inside;
-        }
-
         section {
             scroll-margin-top: 200px;
         }
 
-        .steps strong {
-            font-weight: 700;
-            color: var(--primary-color);
+        .story-opening {
+            background: linear-gradient(rgba(29, 43, 58, 0.72), rgba(29, 43, 58, 0.72)), url('images/research/night-sky.jpg') center 30% / cover;
+            color: white;
+            border-radius: 8px;
+            padding: 2.5rem;
+            margin: 1.5rem 0;
         }
 
-        .steps li {
-            background: var(--light-bg);
+        .story-opening p {
+            max-width: 42em;
+            margin: 0 0 1.2rem;
+        }
+
+        .story-opening .story-question {
+            font-size: 2.2em;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .story-opening ul {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem 1.5rem;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .story-opening li {
+            border-top: 2px solid #7fc4f0;
+            padding-top: 0.6rem;
+        }
+
+        #research h3 {
+            margin-top: 2.5rem;
+        }
+
+        .project img {
+            display: block;
+            width: 100%;
             border-radius: 8px;
-            padding: 1rem 1.2rem;
+        }
+
+        .project figcaption {
+            font-size: 0.9em;
+            color: #5b6b7a;
+            margin-top: 0.5rem;
         }
 
         .project {
@@ -528,11 +557,18 @@
         }
 
         @media (max-width: 768px) {
-            .steps,
             .project,
             .members {
                 grid-template-columns: 1fr;
                 gap: 1rem;
+            }
+
+            .story-opening {
+                padding: 1.5rem;
+            }
+
+            .story-opening ul {
+                grid-template-columns: 1fr 1fr;
             }
 
             .member-photo {
@@ -609,28 +645,37 @@
 
     <section id="research">
         <h2>Research</h2>
+        <div class="story-opening">
+            <p class="story-question">Are we alone?</p>
+            <p>
+                Until 1995, we knew of no planet around another Sun-like star. Today we know of thousands, far more
+                diverse than those of our solar system. They raise questions that are all connected:
+            </p>
+            <ul>
+                <li>Which planets are out there?</li>
+                <li>How do they form?</li>
+                <li>What are they made of?</li>
+                <li>Could any of them host life?</li>
+            </ul>
+        </div>
         <p>
-            Thirty years of discoveries have revealed planets far more diverse than those of our solar system. Giant
-            planets may shape the systems around them, and even the conditions for life on smaller worlds. Yet those
-            orbiting about as far out as Jupiter and Saturn remain largely unexplored. Direct imaging, or photographing
-            the planet itself, can reveal them. The challenge is starlight: it scatters into bright specks, called
-            speckles, that hide or mimic planets. My group develops methods to reduce these speckles, to see closer to
-            stars and learn how planets form.
+            One day, we hope to photograph a planet like Earth around a nearby star and study its air. Three lines of work
+            take us there: detecting more planets, understanding how they form, and reading their atmospheres.
         </p>
 
-        <h3>The starting point: DrWHO</h3>
+        <h3>1. Detecting more planets</h3>
         <p>
-            Large telescopes correct atmospheric blur with a mirror that changes shape many times per second. The sensor
-            guiding that mirror does not see exactly what the camera sees, so some blur remains. DrWHO, an algorithm I
-            developed during my PhD, uses the camera's own images to fix this.
+            Most known planets were found indirectly, and many orbit very close to their stars. Giant planets about as far
+            out as Jupiter and Saturn remain largely unexplored. Direct imaging, or photographing the planet itself, can
+            reveal them. But it is like trying to spot, from Hawaiʻi, a candle beside a lighthouse in California. The
+            starlight scatters into bright specks, called speckles, that hide or mimic planets.
         </p>
-        <ol class="steps">
-            <li><strong>Watch</strong> the images as they arrive from the camera.</li>
-            <li><strong>Pick</strong> the sharpest ones, and note what the sensor measured at those moments.</li>
-            <li><strong>Aim</strong> for those conditions from then on, and repeat.</li>
-        </ol>
-
-        <h3>Current projects</h3>
+        <p>
+            Controlling speckles is the heart of my group's work. It builds on DrWHO, an algorithm I developed during my PhD
+            and <a href="https://doi.org/10.1051/0004-6361/202141514" target="_blank">tested at the Subaru Telescope</a>.
+            DrWHO watches the camera's images, picks the sharpest ones, and steers the telescope's correction toward the
+            conditions that produced them. Two projects now take it further.
+        </p>
         <article class="project">
             <figure><svg viewBox="0 0 480 300" role="img" aria-label="Illustration: blurred starlight enters a photonic lantern, which divides it into several separate optical fibers">
 <defs><radialGradient id="glow"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#bfe0f7" stop-opacity=".8"/><stop offset="1" stop-color="#3498db" stop-opacity="0"/></radialGradient></defs>
@@ -644,8 +689,8 @@
                 <p>
                     A photonic lantern is a small optical device that divides the light from a telescope into several
                     fibers. The way light spreads among them carries information about what lies very close to the star,
-                    where ordinary cameras struggle. Evan is adapting DrWHO to control how light enters the lantern. The
-                    goal is to look for young planets that are still growing.
+                    where ordinary cameras struggle. Evan is adapting DrWHO to control how light enters the lantern, to
+                    look for young planets that are still growing.
                 </p>
             </div>
         </article>
@@ -660,17 +705,57 @@
                 <p>
                     DrWHO gives each image a single score. But a planet occupies only one small spot, and the best
                     correction for that spot may not be the best for the whole image. Chase is developing ProfWHO, which
-                    divides the image into many small zones and improves each one. The goal is to darken the areas around the star
-                    where a planet could be hiding.
+                    divides the image into many small zones and improves each one, to darken the areas where a planet could
+                    be hiding.
                 </p>
             </div>
         </article>
 
-        <h3>PhD thesis</h3>
+        <h3>2. Understanding how planets form</h3>
+        <article class="project">
+            <figure><img src="images/research/beta-pictoris.jpg" alt="Two infrared images of the disk around Beta Pictoris, seen edge-on, with four clumps of dust circled" loading="lazy">
+                <figcaption>The disk of Beta Pictoris in infrared light, processed in two ways. Skaf et al. 2023</figcaption></figure>
+            <div>
+                <h4>Clues in the dust of Beta Pictoris</h4>
+                <p>
+                    Planets form in disks of gas and dust around young stars, and they leave their mark on what remains.
+                    Beta Pictoris is a young star with a bright disk and at least two giant planets. Using images spanning
+                    16 years, I followed <a href="https://doi.org/10.1051/0004-6361/202245143" target="_blank">a clump of
+                    dust as it orbits the star</a>. Its motion may be the sign of another planet, not yet seen.
+                </p>
+            </div>
+        </article>
+
+        <h3>3. Reading their atmospheres</h3>
+        <article class="project">
+            <figure><svg viewBox="0 0 480 300" role="img" aria-label="Illustration: starlight filters through the atmosphere of a planet, and the resulting spectrum shows a peak caused by water">
+<rect width="480" height="300" rx="8" fill="#1d2b3a"/><clipPath id="c"><rect width="480" height="300" rx="8"/></clipPath>
+<circle cx="-30" cy="140" r="110" fill="#ffd9a0" clip-path="url(#c)"/>
+<g stroke="#ffd9a0" stroke-width="2" opacity=".6"><path d="M88 96H262M88 184H262"/></g>
+<circle cx="172" cy="140" r="49" fill="#7fc4f0" opacity=".45"/><circle cx="172" cy="140" r="37" fill="#2f6f9f"/>
+<path d="M296 70V205H466" fill="none" stroke="#bfe0f7" stroke-width="1.5"/><polyline points="300,170 304,177 308,170 312,169 316,175 320,167 324,162 328,171 332,173 336,167 340,173 344,174 348,162 352,159 356,162 360,151 364,144 368,145 372,135 376,118 380,115 384,111 388,101 392,107 396,121 400,123 404,129 408,144 412,147 416,146 420,159 424,166 428,163 432,170 436,176 440,168 444,165 448,172 452,168 456,165 460,174" fill="none" stroke="#ffb454" stroke-width="3"/>
+<g font-family="Gill Sans, Gill Sans MT, Arial, sans-serif" font-size="17" fill="#fff" text-anchor="middle"><text x="388" y="90">Water</text><text x="38" y="282">Star</text><text x="172" y="282">Atmosphere</text><text x="382" y="282">Spectrum</text></g></svg></figure>
+            <div>
+                <h4>Water on hot Jupiters</h4>
+                <p>
+                    When a planet passes in front of its star, some starlight filters through its atmosphere, and each
+                    molecule leaves its own fingerprint. With the Hubble Space Telescope, I studied
+                    <a href="https://doi.org/10.3847/1538-3881/ab94a3" target="_blank">three giant planets orbiting very
+                    close to their stars</a> and found signs of water in all three. What an atmosphere contains also holds
+                    clues to how the planet formed. The same tools work on planets we photograph directly.
+                </p>
+            </div>
+        </article>
+
+        <h3>Toward another Earth</h3>
         <p>
-            <a href="https://theses.hal.science/tel-04223333" target="_blank">Self-optimization of adaptive optics and
-                characterization of exoplanetary systems</a> (2023) covers the development of DrWHO, imaging of the Beta
-            Pictoris system, and the atmosphere of the hot Jupiter WASP-127b.
+            Better images give us better spectra, and what we learn about planets tells us which instruments to build next.
+            These methods prepare for the next generation: extremely large telescopes on the ground, and NASA's Habitable
+            Worlds Observatory in space. Their goal is to photograph planets like ours and look for signs of life.
+        </p>
+        <p>
+            For more detail, see my PhD thesis, <a href="https://theses.hal.science/tel-04223333"
+                target="_blank">Self-optimization of adaptive optics and characterization of exoplanetary systems</a>.
         </p>
     </section>
 
