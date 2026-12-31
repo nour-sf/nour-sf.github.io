@@ -291,151 +291,100 @@
             gap: 0.5rem;
         }
 
-        .carousel-container {
-            position: relative;
-            max-width: 1000px;
-            margin: 2rem auto;
-            overflow: hidden;
-            background: rgba(0, 0, 0, 0.05);
-        }
-
-        .carousel {
-            display: flex;
-            transition: transform 0.5s ease-in-out;
-        }
-
-        .carousel img {
-            width: 100%;
-            flex-shrink: 0;
-            height: 600px;
-            object-fit: contain;
-            background: black;
-            padding: 10px;
-        }
-
-        .carousel-button {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(0, 0, 0, 0.5);
-            color: white;
-            padding: 1rem;
-            border: none;
-            cursor: pointer;
-            z-index: 10;
-            border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .carousel-button:hover {
-            background: rgba(0, 0, 0, 0.8);
-        }
-
-        .prev {
-            left: 20px;
-        }
-
-        .next {
-            right: 20px;
-        }
-
-        .carousel-dots {
-            position: absolute;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 10px;
-        }
-
-        .dot {
-            width: 12px;
-            height: 12px;
-            background: rgba(255, 255, 255, 0.5);
-            border-radius: 50%;
-            cursor: pointer;
-        }
-
-        .dot.active {
-            background: white;
-        }
-
         .photo-gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 20px;
-            padding: 20px;
-            margin-top: 40px;
+            margin-top: 2rem;
         }
 
-        .photo-gallery img {
+        .photo-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .photo-row a {
+            flex: 1 1 0;
+            min-width: 0;
+        }
+
+        .photo-row img {
+            display: block;
             width: 100%;
-            height: 300px;
-            object-fit: cover;
-            border-radius: 8px;
-            transition: transform 0.3s ease;
-            cursor: pointer;
+            height: auto;
+            border-radius: 4px;
+            transition: opacity 0.2s;
         }
 
-        .photo-gallery img:hover {
-            transform: scale(1.05);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        .photo-row a:hover img {
+            opacity: 0.85;
         }
 
-        /* Optional: Add responsive adjustments */
-        @media (max-width: 768px) {
-            .photo-gallery {
-                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-                gap: 15px;
-                padding: 15px;
+        @media (max-width: 600px) {
+            .photo-row {
+                display: block;
+                margin: 0;
             }
 
-            .photo-gallery img {
-                height: 250px;
+            .photo-row a {
+                display: block;
+                margin-bottom: 12px;
             }
         }
 
         .lightbox {
-            display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.9);
+            inset: 0;
+            background: rgba(0, 0, 0, 0.94);
             z-index: 1000;
             display: flex;
             justify-content: center;
             align-items: center;
+            touch-action: pan-y pinch-zoom;
         }
 
         .lightbox img {
-            max-width: 90%;
+            max-width: 94vw;
             max-height: 90vh;
             object-fit: contain;
         }
 
-        .close-lightbox {
+        .lightbox button {
             position: absolute;
-            top: 20px;
-            right: 30px;
-            color: #fff;
-            font-size: 40px;
-            font-weight: bold;
+            width: 48px;
+            height: 48px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.55);
+            color: white;
+            font-size: 1.6rem;
+            line-height: 1;
             cursor: pointer;
         }
 
-        .close-lightbox:hover {
-            color: #bbb;
+        .lightbox button:hover,
+        .lightbox button:focus-visible {
+            background: #1f6fa8;
         }
 
-        /* Update the gallery images to show pointer cursor */
-        .photo-gallery img {
-            cursor: pointer;
+        .close-lightbox {
+            top: 16px;
+            right: 16px;
+        }
+
+        .lightbox-prev {
+            left: 16px;
+            top: calc(50% - 24px);
+        }
+
+        .lightbox-next {
+            right: 16px;
+            top: calc(50% - 24px);
+        }
+
+        .lightbox-count {
+            position: absolute;
+            bottom: 12px;
+            color: white;
+            margin: 0;
         }
         #research > p,
         #group > p {
@@ -863,75 +812,29 @@
 
     <section id="photography">
         <h2>Photography</h2>
-
-        <p> Feel free to reach out to me for the original images, for prints, or for a collaboration. My main camera is
-            a Sony A7 III.</p>
-
-        <div class="carousel-container">
-            <div class="carousel">
-                <img loading="lazy" src="images/photography/full-res/carlos_cass.jpg" alt="Carlos Cassini">
-                <img loading="lazy" src="images/photography/full-res/auroras_SC.jpg" alt="Aurora at Santa Cruz">
-                <img loading="lazy" src="images/photography/full-res/tube_pink.jpg" alt="Pink Telescope Tube">
-                <img loading="lazy" src="images/photography/full-res/tube_ks1.jpg" alt="Telescope KS1">
-                <img loading="lazy" src="images/photography/full-res/tube_k1.jpg" alt="Telescope K1">
-                <img loading="lazy" src="images/photography/full-res/sunset_ocean.jpg" alt="Ocean Sunset">
-                <img loading="lazy" src="images/photography/full-res/sunrise_Milkyway.jpg" alt="Milky Way at Sunrise">
-                <img loading="lazy" src="images/photography/full-res/subaru_keck_jp_lgs.jpg" alt="Subaru Keck Telescope">
-                <img loading="lazy" src="images/photography/full-res/seabright_moonrise.jpg" alt="Moonrise at Seabright">
-                <img loading="lazy" src="images/photography/full-res/Nour_Skaf_miroirs-sabliers.jpg" alt="Mirrors and Hourglasses">
-                <img loading="lazy" src="images/photography/full-res/eclipse_2024.jpg" alt="Solar Eclipse 2024">
-            </div>
-            <button class="carousel-button prev">&#10094;</button>
-            <button class="carousel-button next">&#10095;</button>
-            <div class="carousel-dots">
-                <span class="dot active"></span>
-                <span class="dot"></span>
-                <span class="dot"></span>
-                <span class="dot"></span>
-                <span class="dot"></span>
-                <span class="dot"></span>
-                <span class="dot"></span>
-                <span class="dot"></span>
-                <span class="dot"></span>
-                <span class="dot"></span>
-                <span class="dot"></span>
-            </div>
-        </div>
+        <p>I photograph with a Sony Alpha 7 III. Write to me about prints, original files, or a collaboration.</p>
+        <p><a href="mailto:nskaf@hawaii.edu?subject=Photography%20prints" class="join-button">Ask about prints</a></p>
 
         <div class="photo-gallery">
-            <a href="images/photography/full-res/auroras_SC.jpg">
-                <img loading="lazy" src="images/photography/thumbnails/auroras_SC.jpg" alt="Aurora at Santa Cruz">
-            </a>
-            <a href="images/photography/full-res/carlos_cass.jpg">
-                <img loading="lazy" src="images/photography/thumbnails/carlos_cass.jpg" alt="Carlos Cassini">
-            </a>
-            <a href="images/photography/full-res/tube_pink.jpg">
-                <img loading="lazy" src="images/photography/thumbnails/tube_pink.jpg" alt="Pink Telescope Tube">
-            </a>
-            <a href="images/photography/full-res/tube_ks1.jpg">
-                <img loading="lazy" src="images/photography/thumbnails/tube_ks1.jpg" alt="Telescope KS1">
-            </a>
-            <a href="images/photography/full-res/tube_k1.jpg">
-                <img loading="lazy" src="images/photography/thumbnails/tube_k1.jpg" alt="Telescope K1">
-            </a>
-            <a href="images/photography/full-res/sunset_ocean.jpg">
-                <img loading="lazy" src="images/photography/thumbnails/sunset_ocean.jpg" alt="Ocean Sunset">
-            </a>
-            <a href="images/photography/full-res/sunrise_Milkyway.jpg">
-                <img loading="lazy" src="images/photography/thumbnails/sunrise_Milkyway.jpg" alt="Milky Way at Sunrise">
-            </a>
-            <a href="images/photography/full-res/subaru_keck_jp_lgs.jpg">
-                <img loading="lazy" src="images/photography/thumbnails/subaru_keck_jp_lgs.jpg" alt="Subaru Keck Telescope">
-            </a>
-            <a href="images/photography/full-res/seabright_moonrise.jpg">
-                <img loading="lazy" src="images/photography/thumbnails/seabright_moonrise.jpg" alt="Moonrise at Seabright">
-            </a>
-            <a href="images/photography/full-res/Nour_Skaf_miroirs-sabliers.jpg">
-                <img loading="lazy" src="images/photography/thumbnails/Nour_Skaf_miroirs-sabliers.jpg" alt="Mirrors and Hourglasses">
-            </a>
-            <a href="images/photography/full-res/eclipse_2024.jpg">
-                <img loading="lazy" src="images/photography/thumbnails/eclipse_2024.jpg" alt="Solar Eclipse 2024">
-            </a>
+            <div class="photo-row">
+                <a href="images/photography/full-res/carlos_cass.jpg" style="flex-grow: 1.499"><img loading="lazy" src="images/photography/thumbnails/carlos_cass.jpg" width="1000" height="667" alt="Two people silhouetted under the Milky Way"></a>
+                <a href="images/photography/full-res/tube_pink.jpg" style="flex-grow: 0.743"><img loading="lazy" src="images/photography/thumbnails/tube_pink.jpg" width="743" height="1000" alt="A person reaching toward a bright light, with the Milky Way in a pink sky"></a>
+                <a href="images/photography/full-res/auroras_SC.jpg" style="flex-grow: 1.499"><img loading="lazy" src="images/photography/thumbnails/auroras_SC.jpg" width="1000" height="667" alt="Pink aurora above a line of trees"></a>
+            </div>
+            <div class="photo-row">
+                <a href="images/photography/full-res/subaru_keck_jp_lgs.jpg" style="flex-grow: 1.499"><img loading="lazy" src="images/photography/thumbnails/subaru_keck_jp_lgs.jpg" width="1000" height="667" alt="Two laser beams rising from telescope domes toward the Milky Way"></a>
+                <a href="images/photography/full-res/seabright_moonrise.jpg" style="flex-grow: 1.183"><img loading="lazy" src="images/photography/thumbnails/seabright_moonrise.jpg" width="1000" height="845" alt="Full moon rising behind a lighthouse by the sea"></a>
+                <a href="images/photography/full-res/sunrise_Milkyway.jpg" style="flex-grow: 1.499"><img loading="lazy" src="images/photography/thumbnails/sunrise_Milkyway.jpg" width="1000" height="667" alt="The Milky Way fading into a blue sky, with trails of car lights below"></a>
+            </div>
+            <div class="photo-row">
+                <a href="images/photography/full-res/tube_k1.jpg" style="flex-grow: 1.499"><img loading="lazy" src="images/photography/thumbnails/tube_k1.jpg" width="1000" height="667" alt="A person sitting at the opening of a lava tube, under a starry sky"></a>
+                <a href="images/photography/full-res/tube_ks1.jpg" style="flex-grow: 1.408"><img loading="lazy" src="images/photography/thumbnails/tube_ks1.jpg" width="1000" height="710" alt="A person silhouetted against the stars, seen from inside a lava tube"></a>
+                <a href="images/photography/thumbnails/eclipse_2024.jpg" style="flex-grow: 1.029"><img loading="lazy" src="images/photography/thumbnails/eclipse_2024.jpg" width="1296" height="1259" alt="Total solar eclipse, 2024"></a>
+            </div>
+            <div class="photo-row">
+                <a href="images/photography/full-res/sunset_ocean.jpg" style="flex-grow: 1.499"><img loading="lazy" src="images/photography/thumbnails/sunset_ocean.jpg" width="1000" height="667" alt="Waves flowing over dark rocks at sunset"></a>
+                <a href="images/photography/full-res/Nour_Skaf_miroirs-sabliers.jpg" style="flex-grow: 1.499"><img loading="lazy" src="images/photography/thumbnails/Nour_Skaf_miroirs-sabliers.jpg" width="1000" height="667" alt="Green valley and cliffs reflected in still water"></a>
+            </div>
         </div>
     </section>
 
@@ -939,9 +842,12 @@
         <p>© 2026 Nour Skaf</p>
     </footer>
 
-    <div id="lightbox" class="lightbox" style="display: none;">
-        <span class="close-lightbox">&times;</span>
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" style="display: none;">
         <img id="lightbox-img" src="" alt="">
+        <button type="button" class="close-lightbox" aria-label="Close">&times;</button>
+        <button type="button" class="lightbox-prev" aria-label="Previous photo">&#10094;</button>
+        <button type="button" class="lightbox-next" aria-label="Next photo">&#10095;</button>
+        <p class="lightbox-count"></p>
     </div>
 
     <script>
@@ -973,64 +879,61 @@
             window.addEventListener('popstate', showFromUrl);
             showFromUrl();
 
-            const carousel = document.querySelector('.carousel');
-            const prevButton = document.querySelector('.prev');
-            const nextButton = document.querySelector('.next');
-            const dots = document.querySelectorAll('.dot');
-            let currentIndex = 0;
-
-            // Function to update carousel position
-            function updateCarousel() {
-                carousel.style.transform = `translateX(-${currentIndex * 100}%)`;
-                // Update dots
-                dots.forEach((dot, index) => {
-                    dot.classList.toggle('active', index === currentIndex);
-                });
-            }
-
-            // Next button click
-            nextButton.addEventListener('click', () => {
-                currentIndex = (currentIndex + 1) % carousel.children.length;
-                updateCarousel();
-            });
-
-            // Previous button click
-            prevButton.addEventListener('click', () => {
-                currentIndex = (currentIndex - 1 + carousel.children.length) % carousel.children.length;
-                updateCarousel();
-            });
-
-            // Lightbox: open gallery photos on the page
+            // Photo viewer: buttons, arrow keys and swipe
             const lightbox = document.getElementById('lightbox');
             const lightboxImg = document.getElementById('lightbox-img');
-            const closeLightbox = () => {
-                lightbox.style.display = 'none';
-                lightboxImg.removeAttribute('src');
-            };
+            const photos = [...document.querySelectorAll('.photo-gallery a')];
+            let current = 0;
+            const isOpen = () => lightbox.style.display !== 'none';
 
-            document.querySelectorAll('.photo-gallery a').forEach(link => {
+            function showPhoto(index) {
+                current = (index + photos.length) % photos.length;
+                lightboxImg.src = photos[current].href;
+                lightboxImg.alt = photos[current].querySelector('img').alt;
+                lightbox.querySelector('.lightbox-count').textContent = `${current + 1} / ${photos.length}`;
+                new Image().src = photos[(current + 1) % photos.length].href;
+            }
+
+            function closeLightbox() {
+                if (!isOpen()) return;
+                lightbox.style.display = 'none';
+                document.body.style.overflow = '';
+                lightboxImg.removeAttribute('src');
+                photos[current].focus();
+            }
+
+            photos.forEach((link, index) => {
                 link.addEventListener('click', e => {
                     if (e.ctrlKey || e.metaKey || e.shiftKey) return;
                     e.preventDefault();
-                    lightboxImg.src = link.href;
-                    lightboxImg.alt = link.querySelector('img').alt;
+                    showPhoto(index);
                     lightbox.style.display = 'flex';
+                    document.body.style.overflow = 'hidden';
+                    lightbox.querySelector('.lightbox-next').focus({ focusVisible: false });
                 });
             });
 
+            lightbox.querySelector('.lightbox-prev').addEventListener('click', () => showPhoto(current - 1));
+            lightbox.querySelector('.lightbox-next').addEventListener('click', () => showPhoto(current + 1));
             lightbox.addEventListener('click', e => {
-                if (e.target !== lightboxImg) closeLightbox();
+                if (e.target === lightbox || e.target.closest('.close-lightbox')) closeLightbox();
             });
             document.addEventListener('keydown', e => {
+                if (!isOpen()) return;
                 if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') showPhoto(current - 1);
+                if (e.key === 'ArrowRight') showPhoto(current + 1);
             });
 
-            // Dot clicks
-            dots.forEach((dot, index) => {
-                dot.addEventListener('click', () => {
-                    currentIndex = index;
-                    updateCarousel();
-                });
+            let startX = null;
+            lightbox.addEventListener('touchstart', e => {
+                startX = e.touches.length === 1 ? e.touches[0].clientX : null;
+            }, { passive: true });
+            lightbox.addEventListener('touchend', e => {
+                if (startX === null) return;
+                const moved = e.changedTouches[0].clientX - startX;
+                if (Math.abs(moved) > 50) showPhoto(current + (moved < 0 ? 1 : -1));
+                startX = null;
             });
         });
     </script>
