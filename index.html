@@ -291,6 +291,38 @@
             gap: 0.5rem;
         }
 
+        .cv-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .cv-pages {
+            background: var(--light-bg);
+            border-radius: 8px;
+            padding: 2rem;
+        }
+
+        .cv-pages img {
+            display: block;
+            width: 100%;
+            max-width: 900px;
+            height: auto;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 1px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .cv-pages img:last-child {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 600px) {
+            .cv-pages {
+                padding: 0;
+                background: none;
+            }
+        }
+
         .photo-gallery {
             margin-top: 2rem;
         }
@@ -538,6 +570,7 @@
         <a href="#about" class="nav-link active">About</a>
         <a href="#research" class="nav-link">Research</a>
         <a href="#group" class="nav-link">Group</a>
+        <a href="#cv" class="nav-link">CV</a>
         <a href="#outreach" class="nav-link">Outreach</a>
         <a href="#photography" class="nav-link">Photography</a>
     </nav>
@@ -575,7 +608,7 @@
         </p>
 
         <p align="justify">
-            Here is my <a href="CV_Nour_Skaf_UH.pdf" target="_blank" class="cv-link">Curriculum Vitae</a>.
+            Here is my <a href="#cv" class="cv-link">Curriculum Vitae</a>.
         </p>
 
         <h3>Honors</h3>
@@ -777,6 +810,22 @@
             write to me at <a href="mailto:nskaf@hawaii.edu">nskaf@hawaii.edu</a> with your CV and a few lines about what
             you would like to work on.
         </p>
+    </section>
+
+    <section id="cv">
+        <h2>Curriculum Vitae</h2>
+        <p class="cv-actions">
+            <a href="CV_Nour_Skaf_UH.pdf" target="_blank" class="join-button">Open the PDF</a>
+            <a href="CV_Nour_Skaf_UH.pdf" download="CV_Nour_Skaf.pdf" class="join-button">Download</a>
+        </p>
+        <div class="cv-pages">
+            <img loading="lazy" src="images/cv/page-1.png" width="1241" height="1754" alt="Curriculum vitae of Nour Skaf, page 1 of 6">
+            <img loading="lazy" src="images/cv/page-2.png" width="1241" height="1754" alt="Curriculum vitae of Nour Skaf, page 2 of 6">
+            <img loading="lazy" src="images/cv/page-3.png" width="1241" height="1754" alt="Curriculum vitae of Nour Skaf, page 3 of 6">
+            <img loading="lazy" src="images/cv/page-4.png" width="1241" height="1754" alt="Curriculum vitae of Nour Skaf, page 4 of 6">
+            <img loading="lazy" src="images/cv/page-5.png" width="1241" height="1754" alt="Curriculum vitae of Nour Skaf, page 5 of 6">
+            <img loading="lazy" src="images/cv/page-6.png" width="1241" height="1754" alt="Curriculum vitae of Nour Skaf, page 6 of 6">
+        </div>
     </section>
 
     <section id="outreach">
